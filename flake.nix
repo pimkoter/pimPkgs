@@ -13,6 +13,19 @@
 
   outputs =
     inputs:
+    let
+      mkPkgs =
+        { system, ... }@args:
+        import inputs.nixpkgs (
+          args
+          // {
+            overlays = [
+              (final: prev: inputs.my-nixos.packages.${system})
+            ]
+            ++ (args.overlays or [ ]);
+          }
+        );
+    in
     inputs.flake-parts.lib.mkFlake { inherit inputs; } {
       systems = [
         "x86_64-linux"
@@ -21,19 +34,15 @@
         "aarch64-darwin"
       ];
 
-      perSystem = { inputs', system, ... }: {
-        legacyPackages = import inputs.nixpkgs {
-          inherit system;
-
-          overlays = [
-            (final: prev: inputs'.my-nixos.packages)
-          ];
-        };
+      perSystem = { system, ... }: {
+        legacyPackages = mkPkgs { inherit system; };
       };
 
       flake = {
+        lib = inputs.nixpkgs.lib // {
+          inherit mkPkgs;
+        };
         overlays.default = final: prev: inputs.my-nixos.packages.${prev.stdenv.hostPlatform.system};
-        lib = inputs.nixpkgs.lib;
       };
     };
 }
