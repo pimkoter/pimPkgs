@@ -394,11 +394,11 @@
         "zennotes": "zennotes"
       },
       "locked": {
-        "lastModified": 1796159296,
-        "narHash": "sha256-R3aO1S0qazVoW/+r4dEiqQbXKIq3sEg769Oj2R0PnRQ=",
+        "lastModified": 1796320373,
+        "narHash": "sha256-kvtKj7RIJwJXQ9P1eDQ0m7787YXRy5z/y33zUTd7Weo=",
         "owner": "pimkoter",
         "repo": "Nix",
-        "rev": "1656369d450d1327a68eb70b5aa7d4b775a92622",
+        "rev": "7aa3595e0d5d81357ba06fa5120037cea98ec196",
         "type": "github"
       },
       "original": {
