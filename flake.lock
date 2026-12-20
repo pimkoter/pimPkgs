@@ -20,11 +20,11 @@
     },
     "my-nixos": {
       "locked": {
-        "lastModified": 1797178556,
-        "narHash": "sha256-8p9hAjTDHP+5CAxaTh+r7nJBq9V9HGoujHqZ6FhAF1c=",
+        "lastModified": 1797705997,
+        "narHash": "sha256-fBegKzggKsPykV0mQZx5+C4zgKcWIulk8EGOnKnJmVM=",
         "owner": "pimkoter",
         "repo": "Nix",
-        "rev": "38abe9ffe747268aa5a91c5ecf6c6cb9f398f7fe",
+        "rev": "8d7403a5d052609c9f7efb7c66eb77fefb5a130a",
         "type": "github"
       },
       "original": {
